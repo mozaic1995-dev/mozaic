@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOZAIC | أصالة الشام</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,Arial;background:#faf7f0;color:#35252a}
+header{background:#501727;color:#f4dfb0;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{font-size:30px;font-weight:bold;letter-spacing:3px;color:#e6c47d}
+nav{display:flex;gap:17px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:14px}
+.hero{padding:75px 8%;background:linear-gradient(100deg,#501727,#783448);color:white;text-align:center}
+.hero h1{font-size:48px;color:#e6c47d;margin:0 0 15px}
+.hero p{font-size:19px;line-height:2}
+.btn{display:inline-block;background:#d5ad65;color:#401523;padding:13px 25px;border:0;border-radius:5px;text-decoration:none;font-weight:bold;cursor:pointer}
+section{padding:45px 7%}
+h2{text-align:center;color:#68263a;margin-bottom:30px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:22px}
+.card{background:white;border-radius:9px;overflow:hidden;text-align:center;box-shadow:0 3px 15px #0001;padding-bottom:20px}
+.card img{width:100%;height:190px;object-fit:cover}
+.card h3{color:#602238}
+.price{color:#9b7135;font-weight:bold}
+.card button{margin-top:10px}
+.research{background:#f0e8dc}
+.research-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.research-card{background:white;padding:20px;border-right:4px solid #a77b42;border-radius:5px}
+.research-card h3{color:#69273c}
+.cart{background:white;border:1px solid #ddcfb8;padding:20px;border-radius:8px;max-width:650px;margin:auto}
+.cart-item{display:flex;justify-content:space-between;gap:10px;padding:10px;border-bottom:1px solid #eee}
+input,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:5px}
+footer{background:#401522;color:#f5e5c5;text-align:center;padding:30px}
+footer a{color:#e6c47d}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">MOZAIC</div>
+<nav>
+<a href="#home">الرئيسية</a>
+<a href="#products">منتجاتنا</a>
+<a href="#cart">السلة</a>
+<a href="#research">التسويق والبحوث</a>
+<a href="#contact">تواصل معنا</a>
+</nav>
+</header>
+
+<div class="hero" id="home">
+<h1>MOZAIC</h1>
+<p>أصالة الشام... بروح عصرية</p>
+<p>اكتشفوا جمال التراث السوري من خلال منتجات مختارة بعناية.</p>
+<a href="#products" class="btn">اكتشف منتجاتنا</a>
+</div>
+
+<section id="products">
+<h2>منتجاتنا التراثية</h2>
+<div class="products">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?w=600" alt="منتج تراثي">
+<h3>قطعة تراثية شامية</h3>
+<p>لمسة من أصالة الماضي</p>
+<p class="price">2500 دج</p>
+<button class="btn" onclick="add('قطعة تراثية شامية',2500)">أضف إلى السلة</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1603006905003-be475563bc59?w=600" alt="صابون">
+<h3>صابون الغار</h3>
+<p>من التراث السوري العريق</p>
+<p class="price">1200 دج</p>
+<button class="btn" onclick="add('صابون الغار',1200)">أضف إلى السلة</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?w=600" alt="قطعة خزفية">
+<h3>تحفة فنية</h3>
+<p>جمال التفاصيل اليدوية</p>
+<p class="price">3500 دج</p>
+<button class="btn" onclick="add('تحفة فنية',3500)">أضف إلى السلة</button>
+</div>
+
+</div>
+<p style="text-align:center;color:#777">المنتجات والأسعار المعروضة تجريبية وقابلة للتعديل.</p>
+</section>
+
+<section id="cart">
+<h2>سلة المشتريات</h2>
+<div class="cart">
+<div id="items">السلة فارغة حالياً.</div>
+<h3 id="total">المجموع: 0 دج</h3>
+<h3>إتمام الطلب</h3>
+<input id="customer" placeholder="الاسم الكامل">
+<input id="phone" placeholder="رقم الهاتف">
+<textarea id="address" placeholder="عنوان التوصيل"></textarea>
+<button class="btn" onclick="order()">إرسال الطلب عبر واتساب</button>
+</div>
+</section>
+
+<section id="research" class="research">
+<h2>التسويق والبحوث التسويقية</h2>
+<div class="research-grid">
+<div class="research-card"><h3>التسويق بالمحتوى</h3><p>نشر محتوى تعريفي حول المنتجات والتراث السوري وقيمته الثقافية.</p></div>
+<div class="research-card"><h3>التسويق بالبريد الإلكتروني</h3><p>التواصل مع العملاء وإعلامهم بالمنتجات والعروض الجديدة.</p></div>
+<div class="research-card"><h3>التسويق عبر الرسائل</h3><p>استخدام الرسائل للتواصل مع العملاء ومتابعة طلباتهم.</p></div>
+<div class="research-card"><h3>التسويق بالفيديو</h3><p>عرض المنتجات وتفاصيل صناعتها من خلال مقاطع الفيديو.</p></div>
+<div class="research-card"><h3>التسويق بالمؤثرين</h3><p>التعاون مع صناع المحتوى للتعريف بالعلامة التجارية.</p></div>
+<div class="research-card"><h3>التسويق بالعمولة</h3><p>منح المسوقين روابط خاصة مقابل عمولات على المبيعات المؤهلة.</p></div>
+<div class="research-card"><h3>الترويج والإعلانات</h3><p>التعريف بالمنتجات من خلال الحملات الإعلانية والمنشورات الترويجية.</p></div>
+</div>
+</section>
+
+<section id="contact">
+<h2>تواصل مع Mozaic</h2>
+<p style="text-align:center">نسعد بتواصلكم واستفساراتكم حول منتجاتنا.</p>
+<div style="max-width:500px;margin:auto">
+<input placeholder="اسمك">
+<input placeholder="بريدك الإلكتروني">
+<textarea placeholder="اكتب رسالتك"></textarea>
+<button class="btn" onclick="alert('هذا نموذج تجريبي، يحتاج ربطاً بخدمة استقبال الرسائل.')">إرسال</button>
+</div>
+</section>
+
+<footer>
+<h2 style="color:#e6c47d">MOZAIC</h2>
+<p>أصالة الشام... بروح عصرية</p>
+<p><a href="https://facebook.com/" target="_blank">صفحتنا على Facebook</a></p>
+<p>© 2026 MOZAIC - جميع الحقوق محفوظة</p>
+</footer>
+
+<script>
+let cart=[];
+function add(name,price){
+let item=cart.find(x=>x.name===name);
+if(item)item.qty++;
+else cart.push({name,price,qty:1});
+render();
+}
+function render(){
+let box=document.getElementById('items');
+if(cart.length===0){box.innerHTML='السلة فارغة حالياً.';}
+else{
+box.innerHTML=cart.map((x,i)=>`
+<div class="cart-item">
+<span>${x.name} × ${x.qty}</span>
+<span>${x.price*x.qty} دج
+<button onclick="removeItem(${i})">حذف</button></span>
+</div>`).join('');
+}
+document.getElementById('total').textContent=
+'المجموع: '+cart.reduce((s,x)=>s+x.price*x.qty,0)+' دج';
+}
+function removeItem(i){cart.splice(i,1);render();}
+function order(){
+if(!cart.length){alert('أضيفي منتجاً إلى السلة أولاً');return;}
+let name=document.getElementById('customer').value.trim();
+let phone=document.getElementById('phone').value.trim();
+let address=document.getElementById('address').value.trim();
+if(!name||!phone||!address){alert('يرجى إدخال الاسم والهاتف والعنوان');return;}
+let message='طلب جديد من Mozaic%0A'+
+'الاسم: '+encodeURIComponent(name)+'%0A'+
+'الهاتف: '+encodeURIComponent(phone)+'%0A'+
+'العنوان: '+encodeURIComponent(address)+'%0A'+
+cart.map(x=>encodeURIComponent(x.name+' × '+x.qty+' = '+x.price*x.qty+' دج')).join('%0A')+
+'%0A'+encodeURIComponent(document.getElementById('total').textContent);
+alert('قبل تفعيل الطلب، يجب وضع رقم واتساب المتجر داخل كود الموقع.');
+}
+</script>
+</body>
+</html>
